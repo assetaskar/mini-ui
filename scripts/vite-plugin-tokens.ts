@@ -1,6 +1,6 @@
 import { resolve } from 'node:path'
 import type { Plugin } from 'vite'
-import { TOKENS_INPUT, TOKENS_OUTPUT, writeTokensCss } from './tokens'
+import { TOKENS_INPUT, TOKENS_OUTPUT, writeTokensCss } from './tokens.ts'
 
 /**
  * Пересобирает src/styles/tokens.css из tokens/tokens.json при старте сборки и при изменении

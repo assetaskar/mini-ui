@@ -3,7 +3,7 @@ import { fileURLToPath, URL } from 'node:url'
 import { defineConfig } from 'vite'
 import vue from '@vitejs/plugin-vue'
 import dts from 'vite-plugin-dts'
-import { tokensPlugin } from './scripts/vite-plugin-tokens'
+import { tokensPlugin } from './scripts/vite-plugin-tokens.ts'
 
 export default defineConfig({
   plugins: [
