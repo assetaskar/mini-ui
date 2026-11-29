@@ -9,3 +9,4 @@
 - Каркас библиотеки: Vite (library mode), TypeScript, Vitest, Storybook, ESLint, Prettier.
 - Дизайн-токены: CSS-переменные цветов (темы light/dark через `data-theme`), отступов, радиусов, теней и типографики; классы `.mu-text-*`.
 - `style.css` (токены + базовые стили) и отдельный `tokens.css` в пакете.
+- Требуется Vue 3.5+ (peer dependency).
