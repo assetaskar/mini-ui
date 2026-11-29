@@ -4,5 +4,5 @@
     "types": ["vite/client"]
   },
   "include": ["src/**/*.ts", "src/**/*.vue"],
-  "exclude": ["src/**/*.spec.ts", "src/**/*.stories.ts"]
+  "exclude": ["src/**/*.spec.ts", "src/**/*.stories.ts", "src/docs/**"]
 }

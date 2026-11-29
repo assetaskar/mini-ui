@@ -1,0 +1,29 @@
+/*
+ * Общие правила Mini UI, которых нет в tokens.json: движение, фокус, отключённое состояние.
+ * Стили страницы обёрнуты в :where(), у них нулевая специфичность — свои правила приложения
+ * их перекрывают без !important.
+ */
+
+:root {
+  --duration-fast: 120ms;
+  --easing-standard: ease;
+  --focus-ring-width: 2px;
+  --focus-ring-offset: 2px;
+  --disabled-opacity: 0.45;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0ms;
+  }
+}
+
+:where(body) {
+  margin: 0;
+  background: var(--surface);
+  color: var(--ink);
+  font: var(--text-body);
+  letter-spacing: var(--text-body-tracking);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
