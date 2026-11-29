@@ -27,6 +27,8 @@
   },
   "scripts": {
     "build": "vite build",
+    "postbuild": "tsx scripts/check-exports.ts",
+    "tokens": "tsx scripts/build-tokens.ts",
     "typecheck": "vue-tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
@@ -41,11 +43,11 @@
     "vue": "^3.4.0"
   },
   "dependencies": {
-    "@floating-ui/dom": "^1.8.0",
-    "@fontsource/instrument-sans": "^5.3.0",
-    "@fontsource/jetbrains-mono": "^5.3.0"
+    "@floating-ui/dom": "^1.8.0"
   },
   "devDependencies": {
+    "@fontsource/instrument-sans": "^5.3.0",
+    "@fontsource/jetbrains-mono": "^5.3.0",
     "@storybook/addon-a11y": "^10.6.9",
     "@storybook/addon-docs": "^10.6.9",
     "@storybook/vue3-vite": "^10.6.9",

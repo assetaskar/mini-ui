@@ -1,0 +1,130 @@
+/* Mini UI — generated from tokens/tokens.json. Не редактировать вручную: npm run tokens */
+
+:root,
+[data-theme='light'] {
+  color-scheme: light;
+
+  /* color */
+  --surface: #fafaf7;
+  --surface-raised: #ffffff;
+  --surface-sunken: #f0f0ea;
+  --border: #d4d4cb;
+  --border-strong: #8a8a80;
+  --ink: #1b1d1a;
+  --ink-muted: #565a52;
+  --brand: #0b6b57;
+  --brand-hover: #09594a;
+  --brand-subtle: #dff1ea;
+  --on-brand: #ffffff;
+  --accent: #f2b134;
+  --on-accent: #1b1d1a;
+  --danger: #b3261e;
+  --danger-subtle: #fbe3e0;
+  --on-danger: #ffffff;
+  --warning: #7a4b00;
+  --warning-subtle: #fdf0d0;
+  --success: #0b6b57;
+  --success-subtle: #dff1ea;
+  --focus-ring: #0b6b57;
+  --scrim: #1b1d1a8c;
+
+  /* spacing */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+
+  /* radius */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-full: 999px;
+
+  /* shadow */
+  --shadow-sm: 0 1px 2px #1b1d1a1f;
+  --shadow-md: 0 4px 12px #1b1d1a26;
+  --shadow-overlay: 0 16px 40px #1b1d1a40;
+
+  /* type */
+  --font-sans: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --text-display: 700 40px/44px var(--font-sans);
+  --text-display-tracking: -0.02em;
+  --text-heading: 600 24px/30px var(--font-sans);
+  --text-heading-tracking: -0.01em;
+  --text-body: 400 15px/22px var(--font-sans);
+  --text-body-tracking: normal;
+  --text-body-sm: 400 13px/18px var(--font-sans);
+  --text-body-sm-tracking: normal;
+  --text-label: 500 13px/16px var(--font-sans);
+  --text-label-tracking: normal;
+  --text-caption: 400 12px/16px var(--font-sans);
+  --text-caption-tracking: normal;
+  --text-code: 400 13px/20px var(--font-mono);
+  --text-code-tracking: normal;
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+  --surface: #121411;
+  --surface-raised: #1b1e19;
+  --surface-sunken: #0c0e0b;
+  --border: #343830;
+  --border-strong: #7d8277;
+  --ink: #ecefe8;
+  --ink-muted: #a7ad9f;
+  --brand: #5fd4ae;
+  --brand-hover: #7ae0bf;
+  --brand-subtle: #173a2f;
+  --on-brand: #08201a;
+  --danger: #ff8a80;
+  --danger-subtle: #3d1a17;
+  --on-danger: #2a0a07;
+  --warning: #f2b134;
+  --warning-subtle: #3a2c0d;
+  --success: #5fd4ae;
+  --success-subtle: #173a2f;
+  --focus-ring: #5fd4ae;
+  --scrim: #000000b3;
+  --shadow-sm: 0 1px 2px #00000066;
+  --shadow-md: 0 4px 12px #00000080;
+  --shadow-overlay: 0 16px 40px #000000a6;
+}
+
+.mu-text-display {
+  font: var(--text-display);
+  letter-spacing: var(--text-display-tracking);
+}
+
+.mu-text-heading {
+  font: var(--text-heading);
+  letter-spacing: var(--text-heading-tracking);
+}
+
+.mu-text-body {
+  font: var(--text-body);
+  letter-spacing: var(--text-body-tracking);
+}
+
+.mu-text-body-sm {
+  font: var(--text-body-sm);
+  letter-spacing: var(--text-body-sm-tracking);
+}
+
+.mu-text-label {
+  font: var(--text-label);
+  letter-spacing: var(--text-label-tracking);
+}
+
+.mu-text-caption {
+  font: var(--text-caption);
+  letter-spacing: var(--text-caption-tracking);
+}
+
+.mu-text-code {
+  font: var(--text-code);
+  letter-spacing: var(--text-code-tracking);
+}
