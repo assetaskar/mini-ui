@@ -1,10 +1,16 @@
 import { describe, expect, it } from 'vitest'
 import { createApp } from 'vue'
-import MiniUI from '../src'
+import MiniUI, { MuButton } from '../src'
+
+const Root = { render: () => null }
 
 describe('MiniUI', () => {
   it('устанавливается как плагин', () => {
-    const app = createApp({ render: () => null })
-    expect(() => app.use(MiniUI)).not.toThrow()
+    expect(() => createApp(Root).use(MiniUI)).not.toThrow()
+  })
+
+  it('регистрирует компоненты глобально', () => {
+    const app = createApp(Root).use(MiniUI)
+    expect(app.component('MuButton')).toBe(MuButton)
   })
 })

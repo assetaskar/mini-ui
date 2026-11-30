@@ -4,9 +4,16 @@
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-11-29
+
 ### Added
 
 - Каркас библиотеки: Vite (library mode), TypeScript, Vitest, Storybook, ESLint, Prettier.
 - Дизайн-токены: CSS-переменные цветов (темы light/dark через `data-theme`), отступов, радиусов, теней и типографики; классы `.mu-text-*`.
 - `style.css` (токены + базовые стили) и отдельный `tokens.css` в пакете.
 - Требуется Vue 3.5+ (peer dependency).
+- Плагин `MiniUI` (`app.use(MiniUI)`) с глобальной регистрацией компонентов и их типами для шаблонов.
+- `MuButton`: варианты `primary`, `secondary`, `ghost`, `danger`; размеры `sm`, `md`, `lg`; `loading` (спиннер, `aria-busy`, блокировка нажатия без потери фокуса), `disabled`, `type`; слот `icon`.
+
+[Unreleased]: https://www.npmjs.com/package/@assetaskar/mini-ui
+[0.1.0]: https://www.npmjs.com/package/@assetaskar/mini-ui/v/0.1.0
