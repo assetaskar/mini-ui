@@ -1,6 +1,6 @@
 {
   "name": "@assetaskar/mini-ui",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Mini UI — Vue 3 компоненты на дизайн-токенах",
   "license": "MIT",
   "type": "module",
