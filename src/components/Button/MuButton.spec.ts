@@ -70,6 +70,24 @@ describe('MuButton', () => {
       expect(wrapper.emitted('click')).toBeUndefined()
     })
 
+    it('не пропускает click к родителям, как disabled', async () => {
+      const parent = document.createElement('div')
+      document.body.append(parent)
+      let bubbled = false
+      parent.addEventListener('click', () => (bubbled = true))
+      const wrapper = mount(MuButton, {
+        props: { loading: true },
+        slots: { default: () => 'Сохраняю' },
+        attachTo: parent,
+      })
+      ;(wrapper.element as HTMLButtonElement).click()
+      expect(bubbled).toBe(false)
+
+      await wrapper.setProps({ loading: false })
+      ;(wrapper.element as HTMLButtonElement).click()
+      expect(bubbled).toBe(true)
+    })
+
     it('не отправляет форму при type="submit"', () => {
       const form = document.createElement('form')
       document.body.append(form)

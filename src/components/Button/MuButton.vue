@@ -19,10 +19,12 @@ defineSlots<{
 }>()
 
 // При loading кнопка не получает атрибут disabled: так она не теряет фокус посреди действия.
-// Нажатие блокируем сами, в том числе отправку формы для type="submit".
+// Нажатие блокируем сами, как это делает браузер для disabled: без отправки формы
+// для type="submit" и без всплытия к родителям.
 function onClick(event: MouseEvent) {
   if (props.loading) {
     event.preventDefault()
+    event.stopPropagation()
     return
   }
   emit('click', event)
