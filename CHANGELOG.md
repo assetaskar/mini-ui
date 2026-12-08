@@ -4,6 +4,12 @@
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-05
+
+### Added
+
+- `MuInput`: `v-model`, `label`, `placeholder`, `type`, `hint`, `error`, `disabled`, `id`. Подпись связана с полем через `for`/`id` (`useId`), подсказка и ошибка — через `aria-describedby`, при ошибке ставится `aria-invalid`. Атрибуты и обработчики (`name`, `autocomplete`, `@blur`…) передаются на `<input>`, `class` и `style` — на обёртку. Методы `focus()` и `blur()` через ref.
+
 ## [0.1.0] - 2026-11-29
 
 ### Added
@@ -16,4 +22,5 @@
 - `MuButton`: варианты `primary`, `secondary`, `ghost`, `danger`; размеры `sm`, `md`, `lg`; `loading` (спиннер, `aria-busy`, блокировка нажатия без потери фокуса), `disabled`, `type`; слот `icon`.
 
 [Unreleased]: https://www.npmjs.com/package/@assetaskar/mini-ui
+[0.2.0]: https://www.npmjs.com/package/@assetaskar/mini-ui/v/0.2.0
 [0.1.0]: https://www.npmjs.com/package/@assetaskar/mini-ui/v/0.1.0

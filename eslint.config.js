@@ -8,4 +8,11 @@ export default defineConfigWithVueTs(
   pluginVue.configs['flat/recommended'],
   vueTsConfigs.recommended,
   skipFormatting,
+  {
+    name: 'app/unused-vars',
+    rules: {
+      // поля, вынутые из объекта ради ...rest, не считаются неиспользуемыми
+      '@typescript-eslint/no-unused-vars': ['error', { ignoreRestSiblings: true }],
+    },
+  },
 )
