@@ -22,7 +22,6 @@ const errorId = computed(() => `${inputId.value}-error`)
 // обработчики @blur, @focus и т. д.) — к самому <input>
 const rootAttrs = computed(() => ({ class: attrs.class, style: attrs.style }))
 const inputAttrs = computed(() => {
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const { class: _class, style: _style, 'aria-describedby': _describedBy, ...rest } = attrs
   return rest
 })
@@ -100,9 +99,6 @@ defineExpose({
   opacity: 1;
 }
 
-/* Фокус — рамка толщиной 2px: 1px border + 1px внутренней тени, без сдвига вёрстки.
-   Прозрачный outline становится видимым в режиме высокой контрастности Windows,
-   где box-shadow не рисуется. */
 .mu-input:focus-visible {
   outline: var(--focus-ring-width) solid transparent;
   border-color: var(--focus-ring);
