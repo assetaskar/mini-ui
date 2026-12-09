@@ -21,6 +21,6 @@
 - Плагин `MiniUI` (`app.use(MiniUI)`) с глобальной регистрацией компонентов и их типами для шаблонов.
 - `MuButton`: варианты `primary`, `secondary`, `ghost`, `danger`; размеры `sm`, `md`, `lg`; `loading` (спиннер, `aria-busy`, блокировка нажатия без потери фокуса), `disabled`, `type`; слот `icon`.
 
-[Unreleased]: https://www.npmjs.com/package/@assetaskar/mini-ui
-[0.2.0]: https://www.npmjs.com/package/@assetaskar/mini-ui/v/0.2.0
-[0.1.0]: https://www.npmjs.com/package/@assetaskar/mini-ui/v/0.1.0
+[Unreleased]: https://github.com/assetaskar/mini-ui/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/assetaskar/mini-ui/releases/tag/v0.2.0
+[0.1.0]: https://github.com/assetaskar/mini-ui/releases/tag/v0.1.0
