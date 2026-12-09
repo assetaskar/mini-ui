@@ -30,6 +30,7 @@
     "build": "vite build",
     "postbuild": "tsx scripts/check-exports.ts",
     "tokens": "tsx scripts/build-tokens.ts",
+    "changelog": "tsx scripts/changelog-section.ts",
     "typecheck": "vue-tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",

@@ -1,0 +1,49 @@
+# Публикация в npm и GitHub Release по тегу vX.Y.Z (создаётся `npm version`).
+# В npm используется Trusted Publishing (OIDC): токен и OTP не нужны,
+# provenance добавляется автоматически.
+name: release
+
+on:
+  push:
+    tags: ['v*.*.*']
+
+permissions:
+  contents: write # gh release create
+  id-token: write # npm Trusted Publishing
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          registry-url: https://registry.npmjs.org
+
+      - run: npm ci
+
+      - name: Tag matches package.json version
+        run: |
+          pkg="v$(node -p "require('./package.json').version")"
+          if [ "$pkg" != "$GITHUB_REF_NAME" ]; then
+            echo "::error::Тег $GITHUB_REF_NAME не совпадает с версией в package.json ($pkg)"
+            exit 1
+          fi
+
+      - name: Release notes from CHANGELOG
+        run: npm run --silent changelog -- "${GITHUB_REF_NAME#v}" > notes.md
+
+      # prepublishOnly запускает lint, typecheck, test и build
+      - run: npm publish
+
+      - name: GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" --title "$GITHUB_REF_NAME" --notes-file notes.md --verify-tag
