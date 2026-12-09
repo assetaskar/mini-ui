@@ -3,6 +3,12 @@
   "version": "0.2.0",
   "description": "Mini UI — Vue 3 компоненты на дизайн-токенах",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/assetaskar/mini-ui.git"
+  },
+  "homepage": "https://assetaskar.github.io/mini-ui/",
+  "bugs": "https://github.com/assetaskar/mini-ui/issues",
   "type": "module",
   "files": [
     "dist",
