@@ -24,4 +24,21 @@ import { Meta } from '@storybook/addon-docs/blocks'
 
 В Storybook режим и стиль переключаются в панели инструментов сверху.
 
-Старые имена переменных без префикса (`--surface`, `--space-3`…) и атрибут `data-theme` пока работают как алиасы и будут удалены в следующей минорной версии.
+## Акцент автора формы
+
+Автор формы выбирает один цвет — остальное считает `useThemeVars`: hover, подложку, цвет текста поверх заливки и обводку фокуса, с проверкой контраста.
+
+```vue
+<script setup lang="ts">
+import { useThemeVars } from '@assetaskar/mini-ui'
+
+const props = defineProps<{ accent: string; mode: 'light' | 'dark' }>()
+const { vars, report } = useThemeVars(() => props.accent, { mode: () => props.mode })
+</script>
+
+<template>
+  <section :data-mode="mode" data-style="minimal" :style="vars">…</section>
+</template>
+```
+
+`report` показывает, что получилось: например, жёлтый акцент в светлом режиме затемняется: как текст — до контраста 4.5:1, как обводка фокуса — до 3:1. Оттенок сохраняется, меняется только светлота. В Storybook акцент выбирается в панели инструментов сверху.

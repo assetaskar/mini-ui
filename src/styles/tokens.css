@@ -18,30 +18,10 @@
   --mu-text-caption-tracking: normal;
   --mu-text-code: 400 13px/20px var(--mu-font-mono);
   --mu-text-code-tracking: normal;
-
-  /* алиасы старых имён, удаляются в следующей минорной версии */
-  --space-1: var(--mu-space-1);
-  --space-2: var(--mu-space-2);
-  --space-3: var(--mu-space-3);
-  --space-4: var(--mu-space-4);
-  --space-5: var(--mu-space-5);
-  --space-6: var(--mu-space-6);
-  --space-7: var(--mu-space-7);
-  --radius-full: var(--mu-radius-full);
-  --font-mono: var(--mu-font-mono);
-  --text-display-tracking: var(--mu-text-display-tracking);
-  --text-heading-tracking: var(--mu-text-heading-tracking);
-  --text-body-tracking: var(--mu-text-body-tracking);
-  --text-body-sm-tracking: var(--mu-text-body-sm-tracking);
-  --text-label-tracking: var(--mu-text-label-tracking);
-  --text-caption-tracking: var(--mu-text-caption-tracking);
-  --text-code: var(--mu-text-code);
-  --text-code-tracking: var(--mu-text-code-tracking);
 }
 
 :root,
-[data-mode='light'],
-[data-theme='light'] {
+[data-mode='light'] {
   color-scheme: light;
   --mu-surface: #fafaf7;
   --mu-surface-raised: #ffffff;
@@ -53,6 +33,7 @@
   --mu-brand: #0b6b57;
   --mu-brand-hover: #09594a;
   --mu-brand-subtle: #dff1ea;
+  --mu-brand-text: #0b6b57;
   --mu-on-brand: #ffffff;
   --mu-accent: #f2b134;
   --mu-on-accent: #1b1d1a;
@@ -68,35 +49,9 @@
   --mu-shadow-sm: 0 1px 2px #1b1d1a1f;
   --mu-shadow-md: 0 4px 12px #1b1d1a26;
   --mu-shadow-overlay: 0 16px 40px #1b1d1a40;
-  --surface: var(--mu-surface);
-  --surface-raised: var(--mu-surface-raised);
-  --surface-sunken: var(--mu-surface-sunken);
-  --border: var(--mu-border);
-  --border-strong: var(--mu-border-strong);
-  --ink: var(--mu-ink);
-  --ink-muted: var(--mu-ink-muted);
-  --brand: var(--mu-brand);
-  --brand-hover: var(--mu-brand-hover);
-  --brand-subtle: var(--mu-brand-subtle);
-  --on-brand: var(--mu-on-brand);
-  --accent: var(--mu-accent);
-  --on-accent: var(--mu-on-accent);
-  --danger: var(--mu-danger);
-  --danger-subtle: var(--mu-danger-subtle);
-  --on-danger: var(--mu-on-danger);
-  --warning: var(--mu-warning);
-  --warning-subtle: var(--mu-warning-subtle);
-  --success: var(--mu-success);
-  --success-subtle: var(--mu-success-subtle);
-  --focus-ring: var(--mu-focus-ring);
-  --scrim: var(--mu-scrim);
-  --shadow-sm: var(--mu-shadow-sm);
-  --shadow-md: var(--mu-shadow-md);
-  --shadow-overlay: var(--mu-shadow-overlay);
 }
 
-[data-mode='dark'],
-[data-theme='dark'] {
+[data-mode='dark'] {
   color-scheme: dark;
   --mu-surface: #121411;
   --mu-surface-raised: #1b1e19;
@@ -108,6 +63,7 @@
   --mu-brand: #5fd4ae;
   --mu-brand-hover: #7ae0bf;
   --mu-brand-subtle: #173a2f;
+  --mu-brand-text: #5fd4ae;
   --mu-on-brand: #08201a;
   --mu-accent: #f2b134;
   --mu-on-accent: #1b1d1a;
@@ -123,31 +79,6 @@
   --mu-shadow-sm: 0 1px 2px #00000066;
   --mu-shadow-md: 0 4px 12px #00000080;
   --mu-shadow-overlay: 0 16px 40px #000000a6;
-  --surface: var(--mu-surface);
-  --surface-raised: var(--mu-surface-raised);
-  --surface-sunken: var(--mu-surface-sunken);
-  --border: var(--mu-border);
-  --border-strong: var(--mu-border-strong);
-  --ink: var(--mu-ink);
-  --ink-muted: var(--mu-ink-muted);
-  --brand: var(--mu-brand);
-  --brand-hover: var(--mu-brand-hover);
-  --brand-subtle: var(--mu-brand-subtle);
-  --on-brand: var(--mu-on-brand);
-  --accent: var(--mu-accent);
-  --on-accent: var(--mu-on-accent);
-  --danger: var(--mu-danger);
-  --danger-subtle: var(--mu-danger-subtle);
-  --on-danger: var(--mu-on-danger);
-  --warning: var(--mu-warning);
-  --warning-subtle: var(--mu-warning-subtle);
-  --success: var(--mu-success);
-  --success-subtle: var(--mu-success-subtle);
-  --focus-ring: var(--mu-focus-ring);
-  --scrim: var(--mu-scrim);
-  --shadow-sm: var(--mu-shadow-sm);
-  --shadow-md: var(--mu-shadow-md);
-  --shadow-overlay: var(--mu-shadow-overlay);
 }
 
 :root,
@@ -170,16 +101,6 @@
   --mu-text-body-sm: 400 13px/18px var(--mu-font-body);
   --mu-text-label: 500 13px/16px var(--mu-font-body);
   --mu-text-caption: 400 12px/16px var(--mu-font-body);
-  --radius-sm: var(--mu-radius-sm);
-  --radius-md: var(--mu-radius-md);
-  --radius-lg: var(--mu-radius-lg);
-  --text-display: var(--mu-text-display);
-  --text-heading: var(--mu-text-heading);
-  --text-body: var(--mu-text-body);
-  --text-body-sm: var(--mu-text-body-sm);
-  --text-label: var(--mu-text-label);
-  --text-caption: var(--mu-text-caption);
-  --font-sans: var(--mu-font-body);
 }
 
 [data-style='minimal'] {
@@ -201,16 +122,6 @@
   --mu-text-body-sm: 400 13px/18px var(--mu-font-body);
   --mu-text-label: 500 13px/16px var(--mu-font-body);
   --mu-text-caption: 400 12px/16px var(--mu-font-body);
-  --radius-sm: var(--mu-radius-sm);
-  --radius-md: var(--mu-radius-md);
-  --radius-lg: var(--mu-radius-lg);
-  --text-display: var(--mu-text-display);
-  --text-heading: var(--mu-text-heading);
-  --text-body: var(--mu-text-body);
-  --text-body-sm: var(--mu-text-body-sm);
-  --text-label: var(--mu-text-label);
-  --text-caption: var(--mu-text-caption);
-  --font-sans: var(--mu-font-body);
 }
 
 [data-style='one-by-one'] {
@@ -232,16 +143,6 @@
   --mu-text-body-sm: 400 13px/18px var(--mu-font-body);
   --mu-text-label: 500 13px/16px var(--mu-font-body);
   --mu-text-caption: 400 12px/16px var(--mu-font-body);
-  --radius-sm: var(--mu-radius-sm);
-  --radius-md: var(--mu-radius-md);
-  --radius-lg: var(--mu-radius-lg);
-  --text-display: var(--mu-text-display);
-  --text-heading: var(--mu-text-heading);
-  --text-body: var(--mu-text-body);
-  --text-body-sm: var(--mu-text-body-sm);
-  --text-label: var(--mu-text-label);
-  --text-caption: var(--mu-text-caption);
-  --font-sans: var(--mu-font-body);
 }
 
 [data-style='brutal'] {
@@ -263,16 +164,6 @@
   --mu-text-body-sm: 400 13px/18px var(--mu-font-body);
   --mu-text-label: 500 13px/16px var(--mu-font-body);
   --mu-text-caption: 400 12px/16px var(--mu-font-body);
-  --radius-sm: var(--mu-radius-sm);
-  --radius-md: var(--mu-radius-md);
-  --radius-lg: var(--mu-radius-lg);
-  --text-display: var(--mu-text-display);
-  --text-heading: var(--mu-text-heading);
-  --text-body: var(--mu-text-body);
-  --text-body-sm: var(--mu-text-body-sm);
-  --text-label: var(--mu-text-label);
-  --text-caption: var(--mu-text-caption);
-  --font-sans: var(--mu-font-body);
 }
 
 *,

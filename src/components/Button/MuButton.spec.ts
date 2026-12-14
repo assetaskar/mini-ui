@@ -1,6 +1,6 @@
 import { enableAutoUnmount, mount } from '@vue/test-utils'
 import { afterEach, describe, expect, it } from 'vitest'
-import { axe } from 'vitest-axe'
+import { axe } from '../../../tests/axe'
 import { h } from 'vue'
 import MuButton from './MuButton.vue'
 import type { ButtonProps } from './types'

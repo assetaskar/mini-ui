@@ -4,6 +4,20 @@
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-14
+
+### Added
+
+- `useThemeVars(accent, { mode })` и `themeVars(accent, mode)`: тема из одного цвета акцента автора формы. Задают `--mu-brand`, `--mu-brand-hover` (смешивание с чёрным или белым, как `color-mix(in oklch)`), `--mu-brand-subtle`, `--mu-on-brand` (белый или ink — что контрастнее), `--mu-focus-ring` (акцент; если он бледнее 3:1 на фонах режима — затемнённый или осветлённый ровно до 3:1) и `--mu-brand-text`. `report` показывает получившиеся цвета и контрасты.
+- Цветовые утилиты: `contrastRatio`, `pickOnColor`, `relativeLuminance`, `mixWith`.
+- Токен `--mu-brand-text` — акцент как текст (ghost-кнопки, ссылки) с контрастом не ниже 4.5:1; при светлом акценте автора затемняется. `MuButton` в варианте `ghost` использует его.
+- Тест контраста подтверждает, что цвета не зависят от стиля, поэтому пары из `usage` проверены во всех режимах и стилях.
+
+### Removed
+
+- **BREAKING:** алиасы старых имён переменных без префикса (`--surface`, `--space-3`, `--font-sans`, `--duration-fast`…) — используйте `--mu-*`.
+- **BREAKING:** атрибут `data-theme` — используйте `data-mode`.
+
 ## [0.3.0] - 2026-12-12
 
 ### Added
@@ -36,7 +50,8 @@
 - Плагин `MiniUI` (`app.use(MiniUI)`) с глобальной регистрацией компонентов и их типами для шаблонов.
 - `MuButton`: варианты `primary`, `secondary`, `ghost`, `danger`; размеры `sm`, `md`, `lg`; `loading` (спиннер, `aria-busy`, блокировка нажатия без потери фокуса), `disabled`, `type`; слот `icon`.
 
-[Unreleased]: https://github.com/assetaskar/mini-ui/compare/v0.3.0...HEAD
+[Unreleased]: https://github.com/assetaskar/mini-ui/compare/v0.4.0...HEAD
+[0.4.0]: https://github.com/assetaskar/mini-ui/releases/tag/v0.4.0
 [0.3.0]: https://github.com/assetaskar/mini-ui/releases/tag/v0.3.0
 [0.2.0]: https://github.com/assetaskar/mini-ui/releases/tag/v0.2.0
 [0.1.0]: https://github.com/assetaskar/mini-ui/releases/tag/v0.1.0

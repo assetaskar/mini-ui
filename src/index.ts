@@ -6,6 +6,12 @@ import { MuInput } from './components/Input'
 
 export * from './components/Button'
 export * from './components/Input'
+export { useThemeVars } from './composables/useThemeVars'
+export type { UseThemeVarsOptions, UseThemeVarsReturn } from './composables/useThemeVars'
+export { themeVars } from './theme/themeVars'
+export type { ThemeMode, ThemeReport, ThemeVars, ThemeVarsResult } from './theme/themeVars'
+export { contrastRatio, mixWith, pickOnColor, relativeLuminance } from './utils/color'
+export type { PickOnColorOptions } from './utils/color'
 
 const components: Record<string, Component> = { MuButton, MuInput }
 

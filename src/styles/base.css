@@ -10,13 +10,6 @@
   --mu-focus-ring-width: 2px;
   --mu-focus-ring-offset: 2px;
   --mu-disabled-opacity: 0.45;
-
-  /* алиасы старых имён, удаляются в следующей минорной версии */
-  --duration-fast: var(--mu-duration-fast);
-  --easing-standard: var(--mu-easing-standard);
-  --focus-ring-width: var(--mu-focus-ring-width);
-  --focus-ring-offset: var(--mu-focus-ring-offset);
-  --disabled-opacity: var(--mu-disabled-opacity);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -32,7 +25,7 @@
 }
 
 /* Контейнер с собственным режимом получает свой фон и цвет текста… */
-:where(body, [data-mode], [data-theme]) {
+:where(body, [data-mode]) {
   background: var(--mu-surface);
   color: var(--mu-ink);
 }
