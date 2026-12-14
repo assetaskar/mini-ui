@@ -52,7 +52,10 @@
   },
   "devDependencies": {
     "@fontsource/instrument-sans": "^5.3.0",
+    "@fontsource/inter": "^5.3.1",
     "@fontsource/jetbrains-mono": "^5.3.0",
+    "@fontsource/manrope": "^5.3.2",
+    "@fontsource/unbounded": "^5.3.1",
     "@storybook/addon-a11y": "^10.6.9",
     "@storybook/addon-docs": "^10.6.9",
     "@storybook/vue3-vite": "^10.6.9",

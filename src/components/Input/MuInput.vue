@@ -72,63 +72,69 @@ defineExpose({
 }
 
 .mu-label {
-  font: var(--text-label);
-  letter-spacing: var(--text-label-tracking);
-  color: var(--ink);
+  font: var(--mu-text-label);
+  letter-spacing: var(--mu-text-label-tracking);
+  text-transform: var(--mu-text-transform-label);
+  color: var(--mu-ink);
 }
 
 .mu-input {
   box-sizing: border-box;
   width: 100%;
-  height: 36px;
+  height: var(--mu-control-height-md);
   margin: 0;
-  padding: 0 var(--space-3);
-  background: var(--surface-raised);
-  color: var(--ink);
-  border: 1px solid var(--border-strong);
-  border-radius: var(--radius-md);
-  font: var(--text-body);
-  letter-spacing: var(--text-body-tracking);
+  padding: 0 var(--mu-space-3);
+  background: var(--mu-surface-raised);
+  color: var(--mu-ink);
+  border: var(--mu-border-width) solid var(--mu-border-strong);
+  border-radius: var(--mu-radius-md);
+  font: var(--mu-text-body);
+  letter-spacing: var(--mu-text-body-tracking);
+  box-shadow: var(--mu-shadow-control);
   transition:
-    border-color var(--duration-fast) var(--easing-standard),
-    box-shadow var(--duration-fast) var(--easing-standard);
+    border-color var(--mu-duration-fast) var(--mu-easing-standard),
+    box-shadow var(--mu-duration-fast) var(--mu-easing-standard);
 }
 
 .mu-input::placeholder {
-  color: var(--ink-muted);
+  color: var(--mu-ink-muted);
   opacity: 1;
 }
 
 .mu-input:focus-visible {
-  outline: var(--focus-ring-width) solid transparent;
-  border-color: var(--focus-ring);
-  box-shadow: inset 0 0 0 1px var(--focus-ring);
+  outline: var(--mu-focus-ring-width) solid transparent;
+  border-color: var(--mu-focus-ring);
+  box-shadow:
+    var(--mu-shadow-control),
+    inset 0 0 0 1px var(--mu-focus-ring);
 }
 
 .mu-input[aria-invalid='true'] {
-  border-color: var(--danger);
+  border-color: var(--mu-danger);
 }
 
 .mu-input[aria-invalid='true']:focus-visible {
-  box-shadow: inset 0 0 0 1px var(--danger);
+  box-shadow:
+    var(--mu-shadow-control),
+    inset 0 0 0 1px var(--mu-danger);
 }
 
 .mu-input:disabled {
-  opacity: var(--disabled-opacity);
+  opacity: var(--mu-disabled-opacity);
   cursor: not-allowed;
 }
 
 .mu-hint,
 .mu-error {
-  font: var(--text-caption);
-  letter-spacing: var(--text-caption-tracking);
+  font: var(--mu-text-caption);
+  letter-spacing: var(--mu-text-caption-tracking);
 }
 
 .mu-hint {
-  color: var(--ink-muted);
+  color: var(--mu-ink-muted);
 }
 
 .mu-error {
-  color: var(--danger);
+  color: var(--mu-danger);
 }
 </style>

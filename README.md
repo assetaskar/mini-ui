@@ -19,3 +19,5 @@
 | `npm run changelog` | Раздел версии из CHANGELOG (текст релиза)      |
 
 Токены берутся из дизайн-системы и лежат в `tokens/tokens.json`. Меняй только его: `src/styles/tokens.css` генерируется (автоматически при сборке и в Storybook), а тест упадёт, если сгенерированный файл устарел.
+
+Тема задаётся атрибутами `data-mode` (light, dark) и `data-style` (base, minimal, one-by-one, brutal) на любом контейнере, переменные — `--mu-*`.
