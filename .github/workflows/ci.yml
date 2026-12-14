@@ -14,6 +14,9 @@ concurrency:
 
 jobs:
   check:
+    # Коммит версии от `npm version` (см. .npmrc) меняет только номер версии,
+    # а release.yml перед публикацией и так прогоняет все проверки
+    if: ${{ !startsWith(github.event.head_commit.message, 'chore(release):') }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7

@@ -4,6 +4,14 @@ name: storybook
 on:
   push:
     branches: [main]
+    # только изменения, которые видны в Storybook
+    paths:
+      - 'src/**'
+      - '.storybook/**'
+      - 'tokens/**'
+      - 'package.json'
+      - 'package-lock.json'
+      - '.github/workflows/storybook.yml'
   workflow_dispatch:
 
 permissions:
@@ -17,6 +25,8 @@ concurrency:
 
 jobs:
   build:
+    # package.json меняется и в коммите версии от `npm version` (см. .npmrc), его пропускаем
+    if: ${{ !startsWith(github.event.head_commit.message, 'chore(release):') }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
