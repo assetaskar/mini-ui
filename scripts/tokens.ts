@@ -19,9 +19,6 @@
  *
  * Типографика → `--mu-font-<family>`, `--mu-text-<style>` (шорткат `font`),
  * `--mu-text-<style>-tracking` и классы `.mu-text-<style>`.
- *
- * Старые имена без префикса (`--surface`, `--text-body`, `--font-sans`…) остаются алиасами
- * на одну минорную версию.
  */
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 
@@ -135,19 +132,7 @@ function pick(value: TokenValue, id: string, fallback: string): string {
   return value[id] ?? value[fallback]
 }
 
-/** Старые имена без префикса → имя токена. Удаляются через одну минорную версию. */
-function legacyAliases(defs: Def[]): [legacy: string, target: string][] {
-  const isNew = (d: Def) =>
-    d.family === 'control' ||
-    /^shadow-(control|card)/.test(d.name) ||
-    d.name === 'font-body' ||
-    d.name === 'font-display'
-  const aliases: [string, string][] = defs.filter((d) => !isNew(d)).map((d) => [d.name, d.name])
-  aliases.push(['font-sans', 'font-body'])
-  return aliases
-}
-
-export function buildTokensCss(file: TokensFile, { legacy = true } = {}): string {
+export function buildTokensCss(file: TokensFile): string {
   const modes = modeIds(file)
   const styles = styleIds(file)
   const [firstMode] = modes
@@ -210,7 +195,6 @@ export function buildTokensCss(file: TokensFile, { legacy = true } = {}): string
     }
   }
 
-  const aliases = legacy ? legacyAliases(defs) : []
   const group = (key: 'none' | Dim | 'both') =>
     defs.filter((d) => {
       const s = dims.get(d.name)!
@@ -220,10 +204,6 @@ export function buildTokensCss(file: TokensFile, { legacy = true } = {}): string
 
   const decl = (d: Def, id: string, fallback: string) =>
     `  --${PREFIX}${d.name}: ${cssValue(pick(d.value, id, fallback))};`
-  const aliasDecls = (names: Set<string>) =>
-    aliases
-      .filter(([, target]) => names.has(target))
-      .map(([old, target]) => `  --${old}: var(--${PREFIX}${target});`)
 
   const block = (selectors: string[], lines: string[]) => [
     '',
@@ -241,25 +221,18 @@ export function buildTokensCss(file: TokensFile, { legacy = true } = {}): string
   out.push(
     ...block(
       [':root'],
-      [
-        ...none.map((d) => decl(d, firstMode, firstMode)),
-        ...(aliases.length
-          ? ['', '  /* алиасы старых имён, удаляются в следующей минорной версии */']
-          : []),
-        ...aliasDecls(new Set(none.map((d) => d.name))),
-      ],
+      none.map((d) => decl(d, firstMode, firstMode)),
     ),
   )
 
   // Режимы
   const byMode = group('mode')
   modes.forEach((mode, i) => {
-    const selectors = [`[data-mode='${mode}']`, `[data-theme='${mode}']`]
+    const selectors = [`[data-mode='${mode}']`]
     out.push(
       ...block(i === 0 ? [':root', ...selectors] : selectors, [
         `  color-scheme: ${mode};`,
         ...byMode.map((d) => decl(d, mode, firstMode)),
-        ...aliasDecls(new Set(byMode.map((d) => d.name))),
       ]),
     )
   })
@@ -271,7 +244,6 @@ export function buildTokensCss(file: TokensFile, { legacy = true } = {}): string
     out.push(
       ...block(i === 0 ? [':root', ...selectors] : selectors, [
         ...byStyle.map((d) => decl(d, style, firstStyle)),
-        ...aliasDecls(new Set(byStyle.map((d) => d.name))),
       ]),
     )
   })
@@ -282,10 +254,7 @@ export function buildTokensCss(file: TokensFile, { legacy = true } = {}): string
     out.push(
       ...block(
         ['*', '::before', '::after'],
-        [
-          ...both.map((d) => decl(d, firstMode, firstMode)),
-          ...aliasDecls(new Set(both.map((d) => d.name))),
-        ],
+        both.map((d) => decl(d, firstMode, firstMode)),
       ),
     )
   }

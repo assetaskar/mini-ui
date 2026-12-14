@@ -17,6 +17,20 @@ import '@fontsource/jetbrains-mono/400.css'
 import '../src/styles/tokens.css'
 import '../src/styles/base.css'
 import tokens from '../tokens/tokens.json'
+import { themeVars } from '../src/theme/themeVars'
+
+/** Акценты для проверки темы автора формы; пустое значение — цвета из токенов. */
+const ACCENTS = [
+  { value: '', title: 'Из токенов' },
+  { value: '#2563eb', title: 'Синий' },
+  { value: '#7c3aed', title: 'Фиолетовый' },
+  { value: '#db2777', title: 'Розовый' },
+  { value: '#ea580c', title: 'Оранжевый' },
+  { value: '#facc15', title: 'Жёлтый' },
+  { value: '#111827', title: 'Почти чёрный' },
+]
+
+let appliedVars: string[] = []
 
 const preview: Preview = {
   globalTypes: {
@@ -38,16 +52,35 @@ const preview: Preview = {
         dynamicTitle: true,
       },
     },
+    accent: {
+      description: 'Акцент автора формы (useThemeVars)',
+      toolbar: {
+        title: 'Акцент',
+        icon: 'circlehollow',
+        items: ACCENTS.map((a) => ({
+          value: a.value,
+          title: a.title,
+          right: a.value || undefined,
+        })),
+        dynamicTitle: true,
+      },
+    },
   },
   initialGlobals: {
     mode: 'light',
     style: 'base',
+    accent: '',
   },
   decorators: [
     (story, context) => {
       const root = document.documentElement
       root.setAttribute('data-mode', String(context.globals.mode))
       root.setAttribute('data-style', String(context.globals.style))
+      for (const name of appliedVars) root.style.removeProperty(name)
+      const vars =
+        themeVars(String(context.globals.accent ?? ''), String(context.globals.mode))?.vars ?? {}
+      for (const [name, value] of Object.entries(vars)) root.style.setProperty(name, value)
+      appliedVars = Object.keys(vars)
       return { components: { story }, template: '<story />' }
     },
   ],

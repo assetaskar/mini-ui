@@ -99,7 +99,7 @@ function onClick(event: MouseEvent) {
 
 .mu-btn--ghost {
   background: transparent;
-  color: var(--mu-brand);
+  color: var(--mu-brand-text);
 }
 
 .mu-btn--danger {
