@@ -1,0 +1,83 @@
+# Визуальная регрессия: скриншоты историй Storybook во всех стилях и режимах (playwright.config.ts).
+# Эталоны (tests/visual/__screenshots__/linux) снимаются только здесь, в образе Playwright,
+# чтобы шрифты и сглаживание всегда совпадали.
+#
+# Обновить эталоны в ветке PR:
+#   gh workflow run visual.yml --ref <ветка> -f update=true
+# Сценарий снимет скриншоты заново и закоммитит изменившиеся в эту же ветку.
+name: visual
+
+on:
+  pull_request:
+    paths:
+      - 'src/**'
+      - '.storybook/**'
+      - 'tokens/**'
+      - 'tests/visual/**'
+      - 'playwright.config.ts'
+      - 'package.json'
+      - 'package-lock.json'
+      - '.github/workflows/visual.yml'
+  workflow_dispatch:
+    inputs:
+      update:
+        description: 'Обновить эталоны и закоммитить их в ветку'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: visual-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  screenshots:
+    runs-on: ubuntu-latest
+    # Тег образа должен совпадать с версией @playwright/test в package.json: при расхождении
+    # Playwright не найдёт свой браузер и упадёт с ошибкой «Executable doesn't exist»
+    container: mcr.microsoft.com/playwright:v1.66.0-noble
+    permissions:
+      contents: write
+    steps:
+      - name: Эталоны не обновляются в main
+        if: ${{ inputs.update && github.ref == 'refs/heads/main' }}
+        run: |
+          echo "Обновляйте эталоны в ветке PR, а не в main" >&2
+          exit 1
+
+      - uses: actions/checkout@v7
+
+      - run: npm ci
+      - run: npm run build-storybook
+
+      - name: Сравнение со скриншотами-эталонами
+        if: ${{ !inputs.update }}
+        run: npx playwright test
+
+      - name: Новые эталоны
+        if: ${{ inputs.update }}
+        run: npx playwright test --update-snapshots=changed
+
+      - name: Коммит эталонов
+        if: ${{ inputs.update }}
+        run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add tests/visual/__screenshots__/linux
+          if git diff --cached --quiet; then
+            echo 'Эталоны не изменились'
+          else
+            git commit -m 'test(visual): update screenshots'
+            git push
+          fi
+
+      # Отчёт с отличиями (ожидаемое / получено / разница) — в артефактах запуска
+      - uses: actions/upload-artifact@v7
+        if: ${{ failure() }}
+        with:
+          name: playwright-report
+          path: playwright-report
+          retention-days: 14

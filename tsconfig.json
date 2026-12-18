@@ -21,5 +21,12 @@
       "@/*": ["./src/*"]
     }
   },
-  "include": ["src/**/*", "tests/**/*", "scripts/**/*", ".storybook/**/*", "vite.config.ts"]
+  "include": [
+    "src/**/*",
+    "tests/**/*",
+    "scripts/**/*",
+    ".storybook/**/*",
+    "vite.config.ts",
+    "playwright.config.ts"
+  ]
 }
