@@ -79,6 +79,9 @@ export const WithIcon: Story = {
 
 export const Loading: Story = {
   name: 'Загрузка',
+  // Спиннер появляется только после клика, а на скриншоте история совпала бы с «Песочницей».
+  // Состояние загрузки на скриншотах проверяет «Загрузка: все варианты».
+  tags: ['no-visual'],
   render: () => ({
     components: { MuButton },
     setup() {
@@ -91,6 +94,20 @@ export const Loading: Story = {
     },
     template: `
       <MuButton :loading="saving" @click="save">{{ saving ? 'Сохраняю' : 'Сохранить' }}</MuButton>`,
+  }),
+}
+
+export const LoadingState: Story = {
+  name: 'Загрузка: все варианты',
+  render: () => ({
+    components: { MuButton },
+    template: `
+      <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
+        <MuButton loading>Сохраняю</MuButton>
+        <MuButton variant="secondary" loading>Отправляю</MuButton>
+        <MuButton variant="ghost" loading>Загружаю</MuButton>
+        <MuButton variant="danger" loading>Удаляю</MuButton>
+      </div>`,
   }),
 }
 
